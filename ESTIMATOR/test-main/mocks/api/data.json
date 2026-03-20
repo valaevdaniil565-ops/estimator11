@@ -1,0 +1,14 @@
+{
+  "data": {
+    "projects": [
+      {
+        "id": "p-2",
+        "name": "Public API Gateway",
+        "client": "Acme Corp",
+        "status": "paused",
+        "hours": 96,
+        "cost": 864000
+      }
+    ]
+  }
+}

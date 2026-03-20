@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      AISTART_WITH_LLM_URL: http://aistart_with_llm:8001/data.json
+      API_URL: http://api:8002/data.json
+      ESTIMATOR_MODULEF_URL: http://estimator_modulef:8003/data.json
+      PARDER_AGENT_URL: http://parder_agent:8004/data.json
+    ports:
+      - '3000:3000'
+    depends_on:
+      - aistart_with_llm
+      - api
+      - estimator_modulef
+      - parder_agent
+
+  aistart_with_llm:
+    image: python:3.12-alpine
+    working_dir: /srv
+    volumes:
+      - ./mocks/aistart_with_llm:/srv:ro
+    command: sh -c "python -m http.server 8001 --bind 0.0.0.0"
+    ports:
+      - '8001:8001'
+
+  api:
+    image: python:3.12-alpine
+    working_dir: /srv
+    volumes:
+      - ./mocks/api:/srv:ro
+    command: sh -c "python -m http.server 8002 --bind 0.0.0.0"
+    ports:
+      - '8002:8002'
+
+  estimator_modulef:
+    image: python:3.12-alpine
+    working_dir: /srv
+    volumes:
+      - ./mocks/estimator_moduleF:/srv:ro
+    command: sh -c "python -m http.server 8003 --bind 0.0.0.0"
+    ports:
+      - '8003:8003'
+
+  parder_agent:
+    image: python:3.12-alpine
+    working_dir: /srv
+    volumes:
+      - ./mocks/parder_agent:/srv:ro
+    command: sh -c "python -m http.server 8004 --bind 0.0.0.0"
+    ports:
+      - '8004:8004'

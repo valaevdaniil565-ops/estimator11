@@ -1,0 +1,18 @@
+{
+  "payload": {
+    "roleRates": [
+      {
+        "id": "r-1",
+        "role": "Backend Developer",
+        "rate": 4500,
+        "currency": "RUB"
+      },
+      {
+        "id": "r-2",
+        "role": "QA Engineer",
+        "rate": 3000,
+        "currency": "RUB"
+      }
+    ]
+  }
+}
